@@ -1,33 +1,164 @@
-KépregényKuckó
-Kitalált bolt · gyakorló projekt
-Lapozz bele egy másik világba!
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KépregényKuckó – gyakorló webshop</title>
+  <style>
+    :root {
+      --ink: #202033;
+      --muted: #6b6b7b;
+      --paper: #fffdf8;
+      --accent: #e94f37;
+      --accent-dark: #c83d2a;
+      --yellow: #ffd84d;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: #f5f2eb;
+      font-family: system-ui, -apple-system, Segoe UI, sans-serif;
+    }
+    header { background: var(--ink); color: white; padding: 18px 24px; }
+    .header-inner {
+      max-width: 1120px; margin: auto; display: flex;
+      align-items: center; justify-content: space-between; gap: 18px;
+    }
+    .brand { font-weight: 900; font-size: 1.45rem; letter-spacing: -.5px; }
+    .brand span { color: var(--yellow); }
+    .tagline { color: #d7d5df; font-size: .9rem; }
+    .hero { background: var(--yellow); padding: 42px 24px; border-bottom: 5px solid var(--ink); }
+    .hero-inner { max-width: 1120px; margin: auto; }
+    .hero h1 { max-width: 700px; margin: 0 0 10px; font-size: clamp(2rem, 5vw, 3.5rem); line-height: 1.02; letter-spacing: -1.5px; }
+    .hero p { margin: 0; max-width: 620px; font-size: 1.05rem; }
+    main { max-width: 1120px; margin: 34px auto 70px; padding: 0 24px; }
+    .section-heading { display: flex; justify-content: space-between; align-items: end; gap: 16px; margin-bottom: 18px; }
+    .section-heading h2 { margin: 0; font-size: 1.7rem; }
+    .section-heading p { margin: 0; color: var(--muted); font-size: .92rem; }
+    .products { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
+    .product { background: var(--paper); border: 2px solid var(--ink); border-radius: 12px; overflow: hidden; box-shadow: 5px 5px 0 var(--ink); }
+    .cover {
+      min-height: 270px; margin: 14px 14px 0; border: 3px solid var(--ink);
+      border-radius: 5px; display: flex; flex-direction: column;
+      justify-content: space-between; padding: 14px; color: white;
+      text-transform: uppercase; text-align: center; overflow: hidden; position: relative; isolation: isolate;
+    }
+    .cover::before {
+      content: ""; position: absolute; inset: 0; z-index: -1; opacity: .24;
+      background-image: radial-gradient(circle, white 1.5px, transparent 2px);
+      background-size: 12px 12px;
+    }
+    .cover small { font-weight: 800; letter-spacing: 2px; }
+    .cover strong { font-size: clamp(1.7rem, 3vw, 2.45rem); line-height: .95; text-shadow: 3px 3px 0 rgba(0,0,0,.35); transform: rotate(-3deg); }
+    .cover em { font-style: normal; font-size: .8rem; font-weight: 900; }
+    .cosmic { background: linear-gradient(145deg, #26145c, #e83c8c 65%, #ffb13b); }
+    .detective { background: linear-gradient(145deg, #0d3442, #168b83 55%, #f5c34b); }
+    .robot { background: linear-gradient(145deg, #b52331, #ef6c35 55%, #f6c94b); }
+    .product-info { padding: 16px; }
+    .category { display: inline-block; color: var(--accent-dark); background: #ffe8e2; border-radius: 999px; padding: 4px 9px; font-size: .72rem; font-weight: 800; text-transform: uppercase; letter-spacing: .5px; }
+    .product h3 { margin: 10px 0 5px; font-size: 1.15rem; }
+    .description { min-height: 48px; margin: 0; color: var(--muted); font-size: .9rem; line-height: 1.45; }
+    .product-bottom { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 16px; }
+    .price { font-size: 1.2rem; font-weight: 900; white-space: nowrap; }
+    button { border: 2px solid var(--ink); border-radius: 7px; background: var(--accent); color: white; padding: 9px 13px; font: inherit; font-weight: 800; cursor: pointer; box-shadow: 3px 3px 0 var(--ink); }
+    button:hover { background: var(--accent-dark); transform: translate(-1px, -1px); box-shadow: 4px 4px 0 var(--ink); }
+    .notice { margin-top: 30px; border: 2px dashed #aaa397; border-radius: 10px; padding: 15px 18px; color: #5e5a52; background: #fffaf0; font-size: .9rem; }
+    footer { text-align: center; color: #d7d5df; background: var(--ink); padding: 22px; font-size: .85rem; }
+    @media (max-width: 760px) { .products { grid-template-columns: 1fr 1fr; } .tagline { display: none; } }
+    @media (max-width: 520px) { .products { grid-template-columns: 1fr; } .section-heading { align-items: start; flex-direction: column; } .cover { min-height: 300px; } }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div class="brand">Képregény<span>Kuckó</span></div>
+      <div class="tagline">Kitalált bolt · gyakorló projekt</div>
+    </div>
+  </header>
 
-Üdv a KépregényKuckóban! Ez egy tanulási célú mintabolt, ahol lépésről lépésre építjük fel a saját webshopunkat.
-Válogass a képregények között!
+  <section class="hero">
+    <div class="hero-inner">
+      <h1>Lapozz bele egy másik világba!</h1>
+      <p>Üdv a KépregényKuckóban! Ez egy tanulási célú mintabolt, ahol lépésről lépésre építjük fel a saját webshopunkat.</p>
+    </div>
+  </section>
 
-Első lépés: termékkatalógus és termékkártyák.
+  <main>
+    <div class="section-heading">
+      <div>
+        <h2>Válogass a képregények között!</h2>
+        <p>Első lépés: termékkatalógus és termékkártyák.</p>
+      </div>
+      <p>3 minta termék</p>
+    </div>
 
-3 minta termék
-Galaktikus történetek · 01 Űrjárőrök A ködön túl kezdődik a kaland! 
-Sci-fi 
+    <section class="products" aria-label="Képregények">
+      <article class="product">
+        <div class="cover cosmic">
+          <small>Galaktikus történetek · 01</small>
+          <strong>Űrjárőrök</strong>
+          <em>A ködön túl kezdődik a kaland!</em>
+        </div>
+        <div class="product-info">
+          <span class="category">Sci-fi</span>
+          <h3>Űrjárőrök – A ködön túl</h3>
+          <p class="description">Egy fiatal csapat veszélyes küldetésre indul a távoli csillagrendszerekben.</p>
+          <div class="product-bottom">
+            <span class="price">2 490 Ft</span>
+            <button type="button" onclick="demoMessage('Űrjárőrök – A ködön túl')">Részletek</button>
+          </div>
+        </div>
+      </article>
 
-Űrjárőrök – A ködön túl
+      <article class="product">
+        <div class="cover detective">
+          <small>Rejtélyek városa · 04</small>
+          <strong>Éjféli nyom</strong>
+          <em>Minden utcának van titka.</em>
+        </div>
+        <div class="product-info">
+          <span class="category">Krimi</span>
+          <h3>Éjféli nyom</h3>
+          <p class="description">Egy különös eltűnés ügyében egy kezdő nyomozó ered a nyomok után.</p>
+          <div class="product-bottom">
+            <span class="price">1 990 Ft</span>
+            <button type="button" onclick="demoMessage('Éjféli nyom')">Részletek</button>
+          </div>
+        </div>
+      </article>
 
-Egy fiatal csapat veszélyes küldetésre indul a távoli csillagrendszerekben.
-2 490 Ft Részletek 
-Rejtélyek városa · 04 Éjféli nyom Minden utcának van titka. 
-Krimi 
+      <article class="product">
+        <div class="cover robot">
+          <small>Acéllegendák · 02</small>
+          <strong>Vasóriás</strong>
+          <em>A jövőnek szüksége van hősökre.</em>
+        </div>
+        <div class="product-info">
+          <span class="category">Kaland</span>
+          <h3>Vasóriás – Új kezdet</h3>
+          <p class="description">Egy elfeledett robot felébred, és meg kell találnia a helyét az emberek között.</p>
+          <div class="product-bottom">
+            <span class="price">2 790 Ft</span>
+            <button type="button" onclick="demoMessage('Vasóriás – Új kezdet')">Részletek</button>
+          </div>
+        </div>
+      </article>
+    </section>
 
-Éjféli nyom
+    <div class="notice">
+      <strong>Fejlesztési napló:</strong> ez az első változat. Jelenleg a termékek megjelenítését gyakoroljuk; a gombok még csak bemutató üzenetet mutatnak. A következő lépésben valódi termék-adatokat és kosarat készíthetünk.
+    </div>
+  </main>
 
-Egy különös eltűnés ügyében egy kezdő nyomozó ered a nyomok után.
-1 990 Ft Részletek 
-Acéllegendák · 02 Vasóriás A jövőnek szüksége van hősökre. 
-Kaland 
+  <footer>
+    KépregényKuckó · Oktatási célú, fiktív webshop · Nincs valódi vásárlás
+  </footer>
 
-Vasóriás – Új kezdet
-
-Egy elfeledett robot felébred, és meg kell találnia a helyét az emberek között.
-2 790 Ft Részletek 
-Fejlesztési napló: ez az első változat. Jelenleg a termékek megjelenítését gyakoroljuk; a gombok még csak bemutató üzenetet mutatnak. A következő lépésben valódi termék-adatokat és kosarat készíthetünk. 
-KépregényKuckó · Oktatási célú, fiktív webshop · Nincs valódi vásárlás     
+  <script>
+    function demoMessage(productName) {
+      alert('Kiválasztottad: ' + productName + '\nA termékoldalt a következő fejlesztési lépésben készítjük el.');
+    }
+  </script>
+</body>
+</html>
